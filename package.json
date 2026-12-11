@@ -4,10 +4,13 @@
   "type": "module",
   "private": "true",
   "scripts": {
+    "predev": "npm run resume",
     "dev": "astro dev",
+    "prebuild": "npm run resume",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "resume": "node scripts/build-resume.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^5.0.0",
@@ -24,6 +27,9 @@
     "tailwindcss": "^4.2.1"
   },
   "devDependencies": {
+    "@expo-google-fonts/oswald": "^0.4.2",
+    "@expo-google-fonts/roboto-condensed": "^0.4.2",
+    "@expo-google-fonts/source-code-pro": "^0.4.2",
     "@tailwindcss/typography": "^0.5.19",
     "@trivago/prettier-plugin-sort-imports": "^6.0.2",
     "prettier": "^3.8.1",

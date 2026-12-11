@@ -2,3 +2,6 @@
 .direnv
 dist
 node_modules
+
+# Built from resume/ by `npm run resume`
+public/resume.pdf
