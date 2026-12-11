@@ -18,15 +18,17 @@ const { company, location, title, from, to = 'Present', points } = Astro.props;
     <h3 class="text-xl font-bold">{company}</h3>
     <div class="flex items-center text-gray-600 dark:text-white">
       <Calendar class="mr-1 size-4" />
-      <span>{from} - {to}</span>
+      <span>
+        {from} - {to}
+      </span>
     </div>
   </div>
-  <p class="mb-2 font-medium">{title} &middot; {location}</p>
+  <p class="mb-2 font-medium">
+    {title} &middot; {location}
+  </p>
   <ul class="ml-6 list-disc space-y-1 text-gray-700 dark:text-white">
-    {
-      points.map((point) => (
-        <li class="text-gray-700 dark:text-white" set:html={point} />
-      ))
-    }
+    {points.map((point) => (
+      <li class="text-gray-700 dark:text-white" set:html={point} />
+    ))}
   </ul>
 </div>

@@ -1,13 +1,13 @@
 ---
+import Github from '@tabler/icons/outline/brand-github.svg';
+import LinkedIn from '@tabler/icons/outline/brand-linkedin.svg';
+import X from '@tabler/icons/outline/brand-x.svg';
+import Cc0 from '@tabler/icons/outline/creative-commons-zero.svg';
 import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
-import Github from '@tabler/icons/outline/brand-github.svg';
-import X from '@tabler/icons/outline/brand-x.svg';
-import LinkedIn from '@tabler/icons/outline/brand-linkedin.svg';
-import Cc0 from '@tabler/icons/outline/creative-commons-zero.svg';
 import '../styles/global.css';
-import Header from '../components/header.astro';
 import Card from '../components/card.astro';
+import Header from '../components/header.astro';
 
 export type Props = {
   title?: string;
@@ -83,7 +83,8 @@ const {
     <script
       defer
       src="https://cloud.umami.is/script.js"
-      data-website-id="ef3850ed-862d-4727-8f83-193e588032ce"></script>
+      data-website-id="ef3850ed-862d-4727-8f83-193e588032ce"
+    ></script>
   </head>
   <body class="bg-gray-100 dark:bg-zinc-900 dark:text-white">
     <div class="container mx-auto px-4">
@@ -111,35 +112,33 @@ const {
         </div>
         <nav>
           <ul class="flex gap-2">
-            {
-              [
-                {
-                  href: 'https://github.com/knpwrs',
-                  icon: <Github />,
-                  label: 'knpwrs on Github',
-                },
-                {
-                  href: 'https://x.com/knpwrs',
-                  icon: <X />,
-                  label: 'knpwrs on X',
-                },
-                {
-                  href: 'https://linkedin.com/in/knpwrs',
-                  icon: <LinkedIn />,
-                  label: 'Ken Powers on LinkedIn',
-                },
-              ].map((el) => (
-                <li class="ring-offset-background focus-visible:ring-ring bg-background hover:shadow-comic-sm rounded-full border-2 border-black p-2 transition-all hover:cursor-pointer focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 dark:border-white">
-                  <a
-                    href={el.href}
-                    target={el.href.startsWith('https://') ? '_blank' : null}
-                    aria-label={el.label}
-                  >
-                    {el.icon}
-                  </a>
-                </li>
-              ))
-            }
+            {[
+              {
+                href: 'https://github.com/knpwrs',
+                icon: <Github />,
+                label: 'knpwrs on Github',
+              },
+              {
+                href: 'https://x.com/knpwrs',
+                icon: <X />,
+                label: 'knpwrs on X',
+              },
+              {
+                href: 'https://linkedin.com/in/knpwrs',
+                icon: <LinkedIn />,
+                label: 'Ken Powers on LinkedIn',
+              },
+            ].map((el) => (
+              <li class="ring-offset-background focus-visible:ring-ring bg-background hover:shadow-comic-sm rounded-full border-2 border-black p-2 transition-all hover:cursor-pointer focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 dark:border-white">
+                <a
+                  href={el.href}
+                  target={el.href.startsWith('https://') ? '_blank' : null}
+                  aria-label={el.label}
+                >
+                  {el.icon}
+                </a>
+              </li>
+            ))}
           </ul>
         </nav>
       </Card>

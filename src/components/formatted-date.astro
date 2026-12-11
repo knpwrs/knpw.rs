@@ -1,6 +1,6 @@
 ---
-import { twMerge } from 'tailwind-merge';
 import Calendar from '@tabler/icons/outline/calendar.svg';
+import { twMerge } from 'tailwind-merge';
 
 interface Props {
   date: Date;
@@ -18,11 +18,9 @@ const { date, class: classStr } = Astro.props;
   )}
 >
   <Calendar class="size-4" />
-  {
-    date.toLocaleDateString('en-us', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-    })
-  }
+  {date.toLocaleDateString('en-us', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  })}
 </time>

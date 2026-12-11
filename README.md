@@ -15,6 +15,8 @@ mise install
 pnpm install
 pnpm dev    # local dev server
 pnpm build  # builds the resume PDF, then the site, into dist/
+pnpm format # formats with oxfmt (pnpm format:check only reports)
+pnpm lint   # lints with oxlint
 ```
 
 Pushing to `main` deploys: Cloudflare Workers Builds runs `pnpm build`, then

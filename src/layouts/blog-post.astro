@@ -1,12 +1,12 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import Giscus from '@giscus/solid';
 import ArrowLeft from '@tabler/icons/outline/arrow-left.svg';
-import Layout from './main.astro';
+import type { CollectionEntry } from 'astro:content';
+import Button from '../components/button.astro';
 import Card from '../components/card.astro';
 import FormattedDate from '../components/formatted-date.astro';
 import Tags from '../components/tags.astro';
-import Button from '../components/button.astro';
-import Giscus from '@giscus/solid';
+import Layout from './main.astro';
 
 type Props = CollectionEntry<'blog'>['data'] & { preview?: string };
 
@@ -17,9 +17,7 @@ const { title, date, tags, preview } = Astro.props;
   <Card>
     <article>
       <FormattedDate date={date} />
-      <h1>
-        {title}
-      </h1>
+      <h1>{title}</h1>
       <Tags tags={tags} />
       <slot />
       <Giscus
@@ -38,6 +36,8 @@ const { title, date, tags, preview } = Astro.props;
     </article>
   </Card>
   <div>
-    <Button as="a" href="/blg"><ArrowLeft /> Back to all posts</Button>
+    <Button as="a" href="/blg">
+      <ArrowLeft /> Back to all posts
+    </Button>
   </div>
 </Layout>

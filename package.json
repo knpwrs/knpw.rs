@@ -1,16 +1,18 @@
 {
   "name": "knpw.rs",
+  "private": "true",
   "description": "With Ken Powers comes Ken Responsibility",
   "type": "module",
-  "private": "true",
-  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "dev": "pnpm resume && astro dev",
     "build": "pnpm resume && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "resume": "node scripts/build-resume.mjs",
-    "resume:phone": "node scripts/build-resume.mjs --phone"
+    "resume:phone": "node scripts/build-resume.mjs --phone",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",
@@ -29,14 +31,14 @@
     "tailwindcss": "^4.2.1"
   },
   "devDependencies": {
+    "@astrojs/compiler-rs": "^0.6.0",
     "@expo-google-fonts/oswald": "^0.4.2",
     "@expo-google-fonts/roboto-condensed": "^0.4.2",
     "@expo-google-fonts/source-code-pro": "^0.4.2",
     "@tailwindcss/typography": "^0.5.19",
-    "@trivago/prettier-plugin-sort-imports": "^6.0.2",
-    "prettier": "^3.8.1",
-    "prettier-plugin-astro": "^0.14.1",
-    "prettier-plugin-tailwindcss": "^0.7.2",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
     "wrangler": "^4.173.0"
-  }
+  },
+  "packageManager": "pnpm@12.29.0"
 }

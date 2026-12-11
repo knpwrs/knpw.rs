@@ -8,6 +8,6 @@ export function postPreview(post: string | undefined): string | undefined {
   return removeMarkdown(post)
     .split(/\n{2,}/g)
     .find((p) => !p.startsWith('#'))
-    ?.replace(/[\[\]]/g, '')
+    ?.replace(/[[\]]/g, '')
     .replace(/---/g, '—');
 }

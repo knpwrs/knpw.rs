@@ -1,12 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
-import User from '@tabler/icons/outline/user.svg';
 import Pencil from '@tabler/icons/outline/pencil.svg';
-import Layout from '../layouts/main.astro';
-import Button from '../components/button.astro';
+import User from '@tabler/icons/outline/user.svg';
+import { getCollection } from 'astro:content';
 import Avatar from '../components/avatar-ken.astro';
+import Button from '../components/button.astro';
 import Card from '../components/card.astro';
 import FormattedDate from '../components/formatted-date.astro';
+import Layout from '../layouts/main.astro';
 import { postPreview } from '../util';
 
 const post = (await getCollection('blog'))
@@ -18,9 +18,7 @@ const post = (await getCollection('blog'))
   <Card as="section" class="flex flex-col items-center gap-6">
     <Avatar />
     <h1 class="font-comic text-4xl font-bold uppercase">Ken Powers</h1>
-    <span
-      class="font-comic break block w-fit -rotate-[1deg] rounded-md bg-black px-4 py-2 text-xs text-nowrap text-white italic sm:text-sm md:text-base dark:bg-white dark:text-black"
-    >
+    <span class="font-comic break block w-fit -rotate-[1deg] rounded-md bg-black px-4 py-2 text-xs text-nowrap text-white italic sm:text-sm md:text-base dark:bg-white dark:text-black">
       "With Ken Powers Comes Ken Responsibility"
     </span>
     <h2 class="text-center text-xl font-medium">
@@ -31,55 +29,53 @@ const post = (await getCollection('blog'))
     <div class="flex items-center justify-between">
       <h2 class="font-comic text-2xl font-bold uppercase md:text-3xl">
         Latest Post
-      </h2><a
+      </h2>
+      <a
         href="/blg"
         class="group flex items-center space-x-1 text-gray-700 hover:text-black dark:text-white dark:hover:text-white"
-        ><span class="text-sm font-medium">View All Posts &rarr;</span>
+      >
+        <span class="text-sm font-medium">View All Posts &rarr;</span>
       </a>
     </div>
   </section>
-  {
-    post ? (
-      <Card>
-        <div>
-          <h3 class="font-comic mb-2 text-2xl font-semibold tracking-tight">
-            <a href={`/blg/${post.id}`}>{post.data.title}</a>
-          </h3>
-          <FormattedDate date={post.data.date} />
-          <p class="my-4 line-clamp-3 text-gray-700 dark:text-white">
-            {postPreview(post.body)}
-          </p>
-          <Button as="a" href={`/blg/${post.id}`}>
-            Read More
-          </Button>
-        </div>
-      </Card>
-    ) : null
-  }
+  {post ? (
+    <Card>
+      <div>
+        <h3 class="font-comic mb-2 text-2xl font-semibold tracking-tight">
+          <a href={`/blg/${post.id}`}>{post.data.title}</a>
+        </h3>
+        <FormattedDate date={post.data.date} />
+        <p class="my-4 line-clamp-3 text-gray-700 dark:text-white">
+          {postPreview(post.body)}
+        </p>
+        <Button as="a" href={`/blg/${post.id}`}>
+          Read More
+        </Button>
+      </div>
+    </Card>
+  ) : null}
   <section class="grid grid-cols-1 sm:grid-cols-2 sm:gap-6">
-    {
-      [
-        {
-          icon: <User class="size-10" />,
-          label: 'About',
-          href: '/about',
-        },
-        {
-          icon: <Pencil class="size-10" />,
-          label: 'Blog',
-          href: '/blg',
-        },
-      ].map((link) => (
-        <Card class="relative flex flex-col items-center gap-3">
-          {link.icon}
-          <a
-            href={link.href}
-            class="font-comic text-2xl font-bold before:absolute before:inset-0"
-          >
-            {link.label}
-          </a>
-        </Card>
-      ))
-    }
+    {[
+      {
+        icon: <User class="size-10" />,
+        label: 'About',
+        href: '/about',
+      },
+      {
+        icon: <Pencil class="size-10" />,
+        label: 'Blog',
+        href: '/blg',
+      },
+    ].map((link) => (
+      <Card class="relative flex flex-col items-center gap-3">
+        {link.icon}
+        <a
+          href={link.href}
+          class="font-comic text-2xl font-bold before:absolute before:inset-0"
+        >
+          {link.label}
+        </a>
+      </Card>
+    ))}
   </section>
 </Layout>

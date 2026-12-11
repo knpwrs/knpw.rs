@@ -1,24 +1,24 @@
 ---
-import Mail from '@tabler/icons/outline/mail.svg';
-import MapPin from '@tabler/icons/outline/map-pin.svg';
 import ChevronCompactDown from '@tabler/icons/outline/chevron-compact-down.svg';
 import Download from '@tabler/icons/outline/download.svg';
-import Layout from '../layouts/main.astro';
-import Card from '../components/card.astro';
-import Button from '../components/button.astro';
-import CardHeader from '../components/card-header.astro';
+import Mail from '@tabler/icons/outline/mail.svg';
+import MapPin from '@tabler/icons/outline/map-pin.svg';
 import AboutJob from '../components/about-job.astro';
-import Testimonial from '../components/testimonial.astro';
-import AvatarKen from '../components/avatar-ken.astro';
+import AvatarAlexei from '../components/avatar-alexei.astro';
 import AvatarConley from '../components/avatar-conley.astro';
 import AvatarCorey from '../components/avatar-corey.astro';
-import AvatarSimo from '../components/avatar-simo.astro';
-import AvatarAlexei from '../components/avatar-alexei.astro';
-import AvatarGen from '../components/avatar-gen.astro';
 import AvatarCory from '../components/avatar-cory.astro';
-import AvatarTrevor from '../components/avatar-trevor.astro';
+import AvatarGen from '../components/avatar-gen.astro';
 import AvatarJosh from '../components/avatar-josh.astro';
 import AvatarJulian from '../components/avatar-julian.astro';
+import AvatarKen from '../components/avatar-ken.astro';
+import AvatarSimo from '../components/avatar-simo.astro';
+import AvatarTrevor from '../components/avatar-trevor.astro';
+import Button from '../components/button.astro';
+import CardHeader from '../components/card-header.astro';
+import Card from '../components/card.astro';
+import Testimonial from '../components/testimonial.astro';
+import Layout from '../layouts/main.astro';
 import { pointHtml, resume } from '../resume';
 
 const email = resume.links.find((l) => l.url.startsWith('mailto:'))!;
@@ -26,30 +26,23 @@ const email = resume.links.find((l) => l.url.startsWith('mailto:'))!;
 
 <Layout>
   <Card>
-    <div
-      class="flex flex-col items-center justify-center space-y-6 text-center md:flex-row md:items-start md:space-y-0 md:space-x-8 md:text-left"
-    >
+    <div class="flex flex-col items-center justify-center space-y-6 text-center md:flex-row md:items-start md:space-y-0 md:space-x-8 md:text-left">
       <div>
         <AvatarKen />
       </div>
       <div class="space-y-4">
         <div>
-          <h1
-            class="font-comic text-4xl font-bold tracking-wider uppercase md:text-5xl"
-          >
+          <h1 class="font-comic text-4xl font-bold tracking-wider uppercase md:text-5xl">
             Ken Powers
           </h1>
           <p class="mt-2 text-xl font-medium text-gray-700 dark:text-white">
-            Christian, Husband, Father, <em class="font-bold"
-              >Software Engineer</em
-            >.
+            Christian, Husband, Father,{' '}
+            <em class="font-bold">Software Engineer</em>.
           </p>
         </div>
 
         <div class="max-w-2xl">
-          <blockquote
-            class="border-l-4 border-black pl-4 italic dark:border-white"
-          >
+          <blockquote class="border-l-4 border-black pl-4 italic dark:border-white">
             <p>
               "Whatever you do, work heartily, as for the Lord and not for men."
               - The Apostle Paul, to the Church at Colossae
@@ -72,17 +65,13 @@ const email = resume.links.find((l) => l.url.startsWith('mailto:'))!;
         </div>
 
         <div class="flex flex-wrap justify-center gap-3 md:justify-start">
-          <div
-            class="relative flex items-center space-x-1 rounded-full bg-gray-200 px-3 py-1 text-sm dark:text-black"
-          >
+          <div class="relative flex items-center space-x-1 rounded-full bg-gray-200 px-3 py-1 text-sm dark:text-black">
             <Mail class="h-4 w-4" />
-            <a href={email.url} class="before:absolute before:inset-0"
-              >{email.text}</a
-            >
+            <a href={email.url} class="before:absolute before:inset-0">
+              {email.text}
+            </a>
           </div>
-          <div
-            class="flex items-center space-x-1 rounded-full bg-gray-200 px-3 py-1 text-sm dark:text-black"
-          >
+          <div class="flex items-center space-x-1 rounded-full bg-gray-200 px-3 py-1 text-sm dark:text-black">
             <MapPin class="h-4 w-4" />
             <span>Greater Boston, MA</span>
           </div>
@@ -124,9 +113,7 @@ const email = resume.links.find((l) => l.url.startsWith('mailto:'))!;
       </Testimonial>
     </div>
     <details class="group">
-      <summary
-        class="font-comic mt-6 flex list-none flex-col items-center text-center text-2xl font-bold uppercase select-none"
-      >
+      <summary class="font-comic mt-6 flex list-none flex-col items-center text-center text-2xl font-bold uppercase select-none">
         <span class="inline group-open:hidden"> Show more </span>
         <ChevronCompactDown class="group-open:rotate-180" />
         <span class="mb-6 hidden group-open:inline">Hide</span>
@@ -179,9 +166,9 @@ const email = resume.links.find((l) => l.url.startsWith('mailto:'))!;
         class="relative border-2 border-black font-medium hover:bg-gray-100"
       >
         <Download class="mr-2 h-4 w-4" />
-        <a href="/resume.pdf" class="before:absolute before:inset-0"
-          >Download PDF</a
-        >
+        <a href="/resume.pdf" class="before:absolute before:inset-0">
+          Download PDF
+        </a>
       </Button>
     </div>
   </div>
@@ -189,18 +176,16 @@ const email = resume.links.find((l) => l.url.startsWith('mailto:'))!;
   <Card>
     <CardHeader>Work Experience</CardHeader>
 
-    {
-      resume.experience.map((job) => (
-        <AboutJob
-          company={job.company}
-          location={job.location ?? ''}
-          title={job.title}
-          from={job.from}
-          to={job.to}
-          points={job.points.map(pointHtml)}
-        />
-      ))
-    }
+    {resume.experience.map((job) => (
+      <AboutJob
+        company={job.company}
+        location={job.location ?? ''}
+        title={job.title}
+        from={job.from}
+        to={job.to}
+        points={job.points.map(pointHtml)}
+      />
+    ))}
   </Card>
 
   <Card>
@@ -209,45 +194,39 @@ const email = resume.links.find((l) => l.url.startsWith('mailto:'))!;
       {resume.projects.links.map((l) => l.text).join(' · ')}
     </p>
     <ul class="ml-6 list-disc space-y-1 text-gray-700 dark:text-white">
-      {
-        resume.projects.points.map((point) => (
-          <li set:html={pointHtml(point)} />
-        ))
-      }
+      {resume.projects.points.map((point) => (
+        <li set:html={pointHtml(point)} />
+      ))}
     </ul>
   </Card>
 
   <Card>
     <CardHeader>Volunteer Work</CardHeader>
 
-    {
-      resume.volunteer.map((job) => (
-        <AboutJob
-          company={job.company}
-          location={job.website?.text ?? job.location ?? ''}
-          title={job.title}
-          from={job.from}
-          to={job.to}
-          points={job.points.map(pointHtml)}
-        />
-      ))
-    }
+    {resume.volunteer.map((job) => (
+      <AboutJob
+        company={job.company}
+        location={job.website?.text ?? job.location ?? ''}
+        title={job.title}
+        from={job.from}
+        to={job.to}
+        points={job.points.map(pointHtml)}
+      />
+    ))}
   </Card>
 
   <Card>
     <CardHeader>Education</CardHeader>
 
-    {
-      resume.education.map((school) => (
-        <AboutJob
-          company={school.school}
-          location={school.location}
-          title={`${school.gpa} · ${school.degree}`}
-          from={school.from}
-          to={school.to}
-          points={school.points.map(pointHtml)}
-        />
-      ))
-    }
+    {resume.education.map((school) => (
+      <AboutJob
+        company={school.school}
+        location={school.location}
+        title={`${school.gpa} · ${school.degree}`}
+        from={school.from}
+        to={school.to}
+        points={school.points.map(pointHtml)}
+      />
+    ))}
   </Card>
 </Layout>
