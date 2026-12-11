@@ -8,3 +8,8 @@ public/resume.pdf
 
 # Wrangler local state
 .wrangler
+
+# Resume with a phone number, for handing out directly (pnpm resume:phone)
+resume/private/
+# Local-only mise settings, e.g. RESUME_PHONE
+mise.local.toml

@@ -1,4 +1,8 @@
 // Builds public/resume.pdf from resume/resume.typ (which reads resume/resume.json).
+// The public PDF never has a phone number. With --phone, builds a copy for
+// handing out directly instead: the number comes from the RESUME_PHONE
+// environment variable (e.g. set in mise.local.toml) and the PDF goes to
+// resume/private/resume.pdf, which is gitignored and never deployed.
 //
 // Uses `typst` from PATH when it is the pinned version; otherwise downloads the
 // pinned release from GitHub (checked against its sha256) into
@@ -77,15 +81,26 @@ const fontArgs = FONTS.flatMap((f) => [
   join(root, 'node_modules', '@expo-google-fonts', f, '400Regular'),
 ]);
 
+const withPhone = process.argv.includes('--phone');
+const phone = process.env.RESUME_PHONE?.trim();
+if (withPhone && !phone) {
+  throw new Error('Set RESUME_PHONE to build the resume with a phone number.');
+}
+const output = withPhone
+  ? join(root, 'resume', 'private', 'resume.pdf')
+  : join(root, 'public', 'resume.pdf');
+mkdirSync(dirname(output), { recursive: true });
+
 execFileSync(
   typst,
   [
     'compile',
     '--ignore-system-fonts',
     ...fontArgs,
+    ...(withPhone ? ['--input', `phone=${phone}`] : []),
     join(root, 'resume', 'resume.typ'),
-    join(root, 'public', 'resume.pdf'),
+    output,
   ],
   { stdio: 'inherit' },
 );
-console.log('Built public/resume.pdf');
+console.log(`Built ${output.slice(root.length + 1)}`);
