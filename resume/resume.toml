@@ -18,7 +18,7 @@ links = [
 title = "Languages"
 points = [
   "Proficient in: JavaScript (Universal Server/Browser, TypeScript, React), HTML5, CSS3",
-  "Experienced with: Rust, Ruby, C# and .NET Framework, Java, Kotlin, Swift, SQL",
+  "Experienced with: Rust, Go, Ruby, C# and .NET Framework, Java, Kotlin, Swift, SQL",
 ]
 
 [[skills]]
@@ -35,15 +35,15 @@ title = "Software Engineer"
 location = "Remote"
 from = "July 2025"
 points = [
-  "Developed and maintained complex applications using TypeScript, React, MUI, CodeMirror, Zustand, and Tanstack Query, with backend contributions in Java.",
-  "Built Expression Editor with syntax highlighting, full-path autocomplete, AI completion, keyboard navigation, and other assistive features.",
-  "Designed and implemented Global AI with contextual switching.",
-  "Implemented workflow editor breakpoints enabling step-level debugging.",
-  "Built a spreadsheet-style editor supporting cell selection, copy/paste, and grid paste spreading.",
-  "Established Playwright e2e testing patterns with feature flag mocking and authentication handling, then parallelized the suite in CI.",
-  "Led frontend platform upgrades including and wrote custom lint rules to enforce codebase invariants.",
-  "Built shared agentic development tooling for the frontend team, including review commands, repo conventions, and worktree setup.",
-  "Delivered numerous UI/UX refinements.",
+  "Developed complex decision-platform interfaces with TypeScript, React, MUI, CodeMirror, Zustand, and TanStack Query, with backend contributions in Java and Go.",
+  "Led a multi-month rewrite of the expression editor, the main way customers write decision logic: text-first editing with inline interactive chips, path autocomplete, AI generation, and keyboard navigation, replacing v1 everywhere.",
+  "Made the expression parser safe to change with regression, production-corpus, and property-based (fast-check) test suites; a round-trip test matrix caught a bug that silently lost data. Made type inference linear instead of exponential.",
+  "Substantially raised frontend unit test coverage, uncovering latent product bugs along the way, and wrote testing conventions for engineers and coding agents.",
+  "Built a Playwright framework that rebuilds real customer workflows through the builder UI every night, credited alongside a 48% drop in a key customer’s support tickets.",
+  "Built workflow-builder features: debugger-style breakpoints, spreadsheet-style editing with copy/paste, safe variable renaming, and warnings about a schema change’s impact across all of a customer’s workflows.",
+  "Built the app-wide AI panel and the interfaces for Oscilar’s AI agents.",
+  "Built a sync from our deployment pipeline to LaunchDarkly in Go, so new tenants automatically get their customer’s feature flags.",
+  "Kept the frontend stack current by evaluating, recommending, and driving infrastructure upgrades for the team, including moving to React 19 and migrating from React Query 4 to 5 (about 40 PRs), which put every API call on a generated, type-safe client.",
 ]
 
 [[experience]]
@@ -60,7 +60,7 @@ points = [
   "Led frontend migration from Webpack to Vite, reducing build times and improving developer productivity.",
   "Prototyped AI/LLM RAG Q&A in Rust using OpenAI Embeddings and an HNSW index.",
   "Managed AWS infrastructure across multiple environments using Terraform.",
-  "Worked with systems designed to protect PII.",
+  "Worked on systems that protected PII with per-tenant AWS KMS encryption keys, and with per-index IAM access controls for the OpenSearch search index.",
   "Implemented custom linting rules to prevent database deadlocks and regex injection vectors.",
   "Improved developer productivity with Nix, Navi, and direnv.",
   "Led our first cross-functional working group to evaluate emerging AI technologies for both internal and product use.",
@@ -77,8 +77,7 @@ points = [
   "Designed and implemented features like a virtualized, fuzzy-searchable emoji picker and inline emoji typeahead.",
   "Built a cross-platform sticker creation tool with encryption and native library integrations.",
   "Refactored the desktop application to support multiple addressing schemes.",
-  "Worked with and designed for systems involving distributed state.",
-  "Worked with SQLite, SQLCipher, and Protobufs.",
+  "Designed features for a distributed system with no server-side state, keeping each user’s multiple clients consistent when messages arrive in different orders.",
   "Worked extensively in open source and worked directly with our users.",
 ]
 
@@ -139,7 +138,6 @@ from = "May 2012"
 to = "August 2012"
 points = [
   "Led a cross-functional team to create a drag-and-drop mobile app development tool targeting non-technical users.",
-  "Presented technical project details to multiple IBM executives.",
 ]
 
 [[experience]]
@@ -150,7 +148,6 @@ from = "January 2010"
 to = "May 2012"
 points = [
   "Built internal tools with ASP.NET MVC (C#) and Microsoft SQL Server to streamline corporate workflows.",
-  "Created stored procedures for Microsoft SQL Server to generate reports on various data collected from stores.",
 ]
 
 [projects]
@@ -186,8 +183,6 @@ to = "July 2019"
 points = [
   "Designed and implemented live production setup using ProPresenter, Reaper, Lightkey, and Wirecast. [See diagram.](/excel-setup-diagram.png)",
   "Implemented a MIDI-controlled automation system for seamless coordination of click tracks, backing tracks, lighting, and projection.",
-  "Oversaw weekly setup and teardown of professional A/V equipment including sound, recording, and projection.",
-  "Trained and mentored volunteers through hands-on sessions, instructional videos, and written documentation.",
 ]
 
 [[education]]
