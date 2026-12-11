@@ -1,8 +1,8 @@
-// Renders resume.json (shared with the site's about page) as a PDF.
-// Edit the content in resume.json; layout and styling are in template.typ.
+// Renders resume.toml (shared with the site's about page) as a PDF.
+// Edit the content in resume.toml; layout and styling are in template.typ.
 #import "template.typ": *
 
-#let data = json("resume.json")
+#let data = toml("resume.toml")
 // Only the private build passes a phone number (see scripts/build-resume.mjs).
 #let phone = sys.inputs.at("phone", default: none)
 

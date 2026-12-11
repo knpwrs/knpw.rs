@@ -1,4 +1,4 @@
-// Builds public/resume.pdf from resume/resume.typ (which reads resume/resume.json).
+// Builds public/resume.pdf from resume/resume.typ (which reads resume/resume.toml).
 // The public PDF never has a phone number. With --phone, builds a copy for
 // handing out directly instead: the number comes from the RESUME_PHONE
 // environment variable (e.g. set in mise.local.toml) and the PDF goes to

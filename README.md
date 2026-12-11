@@ -22,7 +22,7 @@ Pushing to `main` deploys: Cloudflare Workers Builds runs `pnpm build`, then
 
 ## Resume
 
-The resume content lives in `resume/resume.json`. The about page and the PDF
+The resume content lives in `resume/resume.toml`. The about page and the PDF
 both read it, so edit it there. The PDF's layout is in `resume/template.typ`.
 
 - `pnpm resume` builds `public/resume.pdf`, the copy published on the site.

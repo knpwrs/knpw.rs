@@ -23,6 +23,7 @@
     "astro": "^6.0.2",
     "remove-markdown": "^0.6.3",
     "sharp": "^0.34.5",
+    "smol-toml": "^1.9.1",
     "solid-js": "^1.9.11",
     "tailwind-merge": "^3.5.0",
     "tailwindcss": "^4.2.1"

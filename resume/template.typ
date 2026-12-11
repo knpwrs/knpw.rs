@@ -65,7 +65,7 @@
   },
 )
 
-// Links written as [text](url) in resume.json. Relative URLs point at the
+// Links written as [text](url) in resume.toml. Relative URLs point at the
 // site; link text that looks like an address (no spaces, has a dot) is set in
 // monospace.
 #let site = "https://knpw.rs"
@@ -89,8 +89,8 @@
   s.slice(pos)
 }
 
-// Bullets from resume.json. A point is a string, or an object with "text" and
-// "pdf": false to keep it off the PDF.
+// Bullets from resume.toml. A point is a string, or an inline table
+// { text = "...", pdf = false } to keep it off the PDF.
 #let points(items) = list(
   ..items
     .filter(p => type(p) == str or p.at("pdf", default: true))

@@ -193,7 +193,7 @@ const email = resume.links.find((l) => l.url.startsWith('mailto:'))!;
       resume.experience.map((job) => (
         <AboutJob
           company={job.company}
-          location={job.location}
+          location={job.location ?? ''}
           title={job.title}
           from={job.from}
           to={job.to}
