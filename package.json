@@ -3,14 +3,14 @@
   "description": "With Ken Powers comes Ken Responsibility",
   "type": "module",
   "private": "true",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
-    "predev": "npm run resume",
-    "dev": "astro dev",
-    "prebuild": "npm run resume",
-    "build": "astro build",
+    "dev": "pnpm resume && astro dev",
+    "build": "pnpm resume && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "resume": "node scripts/build-resume.mjs"
+    "resume": "node scripts/build-resume.mjs",
+    "deploy": "wrangler deploy"
   },
   "dependencies": {
     "@astrojs/mdx": "^5.0.0",
@@ -22,6 +22,7 @@
     "@tailwindcss/vite": "^4.2.1",
     "astro": "^6.0.2",
     "remove-markdown": "^0.6.3",
+    "sharp": "^0.34.5",
     "solid-js": "^1.9.11",
     "tailwind-merge": "^3.5.0",
     "tailwindcss": "^4.2.1"
@@ -34,6 +35,7 @@
     "@trivago/prettier-plugin-sort-imports": "^6.0.2",
     "prettier": "^3.8.1",
     "prettier-plugin-astro": "^0.14.1",
-    "prettier-plugin-tailwindcss": "^0.7.2"
+    "prettier-plugin-tailwindcss": "^0.7.2",
+    "wrangler": "^4.173.0"
   }
 }

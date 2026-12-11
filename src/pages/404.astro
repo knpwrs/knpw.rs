@@ -1,0 +1,24 @@
+---
+import Home from '@tabler/icons/outline/home.svg';
+import Layout from '../layouts/main.astro';
+import Button from '../components/button.astro';
+import Card from '../components/card.astro';
+---
+
+<Layout title="Not Found · Ken Powers">
+  <Card as="section" class="flex flex-col items-center gap-6 py-12 text-center">
+    <h1 class="font-comic text-6xl font-bold">404</h1>
+    <span
+      class="font-comic block w-fit -rotate-[1deg] rounded-md bg-black px-4 py-2 text-sm text-white italic md:text-base dark:bg-white dark:text-black"
+    >
+      "With great power comes great 404s"
+    </span>
+    <p class="text-lg text-gray-700 dark:text-white">
+      There's nothing at this address.
+    </p>
+    <Button as="a" href="/">
+      <Home />
+      Go home
+    </Button>
+  </Card>
+</Layout>

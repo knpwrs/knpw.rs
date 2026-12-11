@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "knpwrs-worker",
+  "compatibility_date": "2026-12-11",
+  // Static site only: Astro builds to dist/, no Worker script.
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+}

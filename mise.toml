@@ -1,0 +1,7 @@
+# Node's version is in .node-version, which Cloudflare's build image also reads.
+# pnpm switches itself to the version in package.json's "packageManager".
+[settings]
+idiomatic_version_file_enable_tools = ["node"]
+
+[tools]
+pnpm = "12"

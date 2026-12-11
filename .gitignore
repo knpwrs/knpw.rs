@@ -3,5 +3,8 @@
 dist
 node_modules
 
-# Built from resume/ by `npm run resume`
+# Built from resume/ by `pnpm resume`
 public/resume.pdf
+
+# Wrangler local state
+.wrangler
