@@ -10,8 +10,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "resume": "node scripts/build-resume.mjs",
-    "resume:phone": "node scripts/build-resume.mjs --phone",
-    "deploy": "wrangler deploy"
+    "resume:phone": "node scripts/build-resume.mjs --phone"
   },
   "dependencies": {
     "@astrojs/mdx": "^5.0.0",
