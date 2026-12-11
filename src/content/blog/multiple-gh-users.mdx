@@ -12,7 +12,7 @@ configs][git-users], you might be wondering whether the same trick applies to
 the [GitHub CLI (`gh`)][gh]. It does, and the setup is almost identical.
 
 The problem is familiar: on my personal laptop I work across multiple GitHub
-accounts -- personal projects under my own handle and work projects under a
+accounts --- personal projects under my own handle and work projects under a
 different account. The `gh` CLI authenticates against a single active account
 at a time, so by default you have to manually run `gh auth switch` whenever
 you move between contexts. That gets old fast.
@@ -53,7 +53,7 @@ gh auth token --user your-personal-handle
 gh auth token --user your-work-handle
 ```
 
-Hold on to those -- you'll use them in the next step.
+Hold on to those --- you'll use them in the next step.
 
 ## Setting Up direnv
 
@@ -112,7 +112,7 @@ workspace
 
 Every `gh` command you run from inside `your-personal-handle/proj1` will
 authenticate as your personal account. Switch over to `your-work-org/proj2`
-and `gh` authenticates as your work account -- no manual switching required.
+and `gh` authenticates as your work account --- no manual switching required.
 
 ## Nesting Configs
 

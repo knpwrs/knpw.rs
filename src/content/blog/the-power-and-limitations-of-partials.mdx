@@ -30,7 +30,7 @@ console.log(addFour(3)); // Logs 7
 console.log(addSix(5)); // Logs 11
 ```
 
-In each of the above examples the original function is not modified -- rather,
+In each of the above examples the original function is not modified --- rather,
 a new function is created which calls the original function by concatenating
 the pre-defined arguments with the call-time arguments. JavaScript's
 [`bind`][bind] works a little differently from Underscore's
@@ -42,7 +42,7 @@ and [`lang.hitch`][hitch] respectively. For the sake of simplicity, these
 functions will not be covered here.
 
 How about a more practical example? [Node.js][node] follows a convention for
-all asynchronous callbacks -- they are expected to take an error argument
+all asynchronous callbacks --- they are expected to take an error argument
 followed by a result argument. [Async.js][async], a library which provides
 functions for dealing with asynchronous control flow and collection
 manipulation, builds upon this convention with functions like
@@ -159,7 +159,7 @@ console.log(
 ```
 
 Really, it's not fair to call this a limitation of partials but JavaScript
-functions in general -- we would have gotten a similar result had we not made
+functions in general --- we would have gotten a similar result had we not made
 a partial. In my experience this problem appears more often when I am using
 partials than when I'm not. What is happening here is that the function passed
 to [`map`][map] takes three arguments: `value`, `index`, and `array`. Our
@@ -220,7 +220,7 @@ setInterval(doSomething, 1000, foo, bar, baz);
 
 In compliant JavaScript environments, the extra arguments passed to
 `setTimeout` and `setInterval` are passed to the function when it is called.
-Be careful as you can't specify a context this way -- you will have to rely on
+Be careful as you can't specify a context this way --- you will have to rely on
 [`Function.prototype.bind`][bind], [`_.bind`][ubind], and
 [`lang.hitch`][hitch] for that.
 

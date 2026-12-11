@@ -20,7 +20,7 @@ assertions, [Sinon][sinon] for mocking, and [Testem][testem] as a universal
 test runner. Basic knowledge of testing, asserting, and mocking in languages
 other than JavaScript is assumed. Those of you who are familiar with testing,
 asserting, and mocking in JavaScript will want to [skip to the
-Testem](#testem) section below -- that's where the meat and potatoes of
+Testem](#testem) section below --- that's where the meat and potatoes of
 pulling everything together into a working example is.
 
 ## Mocha
@@ -241,7 +241,7 @@ A [`stub`][stubs] is a [`spy`][spies] with pre-programmed functionality. You
 should use a stub when you need to control the behavior of a function you are
 spying on. You can very easily program a stub to throw an exception, return a
 given value, return and argument which was passed to it, or even call an
-argument which was passed to it -- with or without arguments, synchronously or
+argument which was passed to it --- with or without arguments, synchronously or
 asynchronously. Stubs can even be programmed to do different things when
 different arguments are passed to them. Consider the following example:
 
@@ -441,7 +441,7 @@ if (typeof process !== 'undefined' && process.title === 'node') {
 This file exports the libraries we are using as global variables. I know what
 you are thinking: "NO! NOT GLOBAL VARIABLES! GLOBAL VARIABLES ARE EVIL!" The
 truth of the matter is that when we are testing in multiple environments there
-are different ways to load these dependencies -- we can either do this for
+are different ways to load these dependencies --- we can either do this for
 each test suite or we can do it once up front. Take your pick. This file
 additionally sets a boolean value `isBrowser` which you can use in the tests
 if you need to test things differently in browsers than you do in Node. You

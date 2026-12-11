@@ -33,10 +33,13 @@ const description = "What I've been reading and find interesting.";
               <FormattedDate date={entry.data.date} />
             </span>
             {entry.data.originalDate && (
-              <span class="flex items-center gap-1">
-                <span>· Original:</span>
-                <FormattedDate date={entry.data.originalDate} />
-              </span>
+              <>
+                {' '}
+                <span class="flex items-center gap-1">
+                  <span>· Original:</span>
+                  <FormattedDate date={entry.data.originalDate} />
+                </span>
+              </>
             )}
           </div>
           <h3 class="font-comic text-xl font-semibold tracking-tight">

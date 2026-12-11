@@ -22,7 +22,7 @@ Before getting started, you will need to generate an API token so [Terraform]
 can access your [DigitalOcean] account. To generate an API token all you need to
 do is log in to your account, click "API" in the top navigation bar, and then
 click "Generate New Token." Give the token a name and make sure you enable read
-and write access. Copy down the API token and keep it somewhere safe --
+and write access. Copy down the API token and keep it somewhere safe ---
 [DigitalOcean] will not show you the token again. If you lose the token you will
 have to generate a new one.
 
@@ -253,7 +253,7 @@ The second key difference is that instead of initializing a swarm manager node
 we have this machine join the swarm as a worker node. In order to do that we
 need to retrieve the worker join token from the manager node as well as the IP
 address of the manager node. We already know how to get the manager node IP
-address -- the same exact way we got it before when we set up the node's
+address --- the same exact way we got it before when we set up the node's
 listening address. To get the worker join token we can define an external data
 source. Add the following to `main.tf`:
 
@@ -598,7 +598,7 @@ provision DNS ([DNSimple], [CloudFlare], [etc]), source code repositories
 (including setting up webhooks for [GitHub], [GitLab], and [BitBucket]), bare
 metal servers ([Packet], [Scaleway], [etc]), most resources on [AWS] and [GCP],
 resources within databases ([PostgreSQL], [MySQL]), and even set up services
-like [PagerDuty] and [Mailgun]. [Terraform] has a lot of capabilities -- I've
+like [PagerDuty] and [Mailgun]. [Terraform] has a lot of capabilities --- I've
 only really scratched the surface here. Be sure to check out [the full list of
 official providers][etc] as well as [the documentation for official
 provisioners][provisioners].
@@ -608,11 +608,11 @@ provisioners][provisioners].
 Since infrastructure in [Terraform] is represented as code it is very easy to
 check in to version control. It's a good idea to make a commit before running
 `terraform apply`, and you should never run `terraform apply` more than once
-without committing in between -- you're just inviting a world full of hurt
+without committing in between --- you're just inviting a world full of hurt
 otherwise.
 
 You may also want to refactor common configuration into [variables]. For
-instance, I used the same droplet size for all of my nodes -- that could have
+instance, I used the same droplet size for all of my nodes --- that could have
 been a variable. For an example that uses more [variables], check out [this
 post's accompanying repository][gh].
 
