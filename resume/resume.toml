@@ -5,6 +5,11 @@
 # A point written as { text = "...", pdf = false } is left off the PDF.
 # Leave out `to` for a current role ("Present").
 # No phone number here: the PDF with one is built by `pnpm resume:phone`.
+#
+# `pnpm linkedin` prints what to change on LinkedIn since a chosen commit. An
+# entry's `linkedin` table adjusts how it appears there (section, ignore,
+# field overrides), and a point written as { text = "...", linkedin = false }
+# is left off LinkedIn. See the README's LinkedIn section.
 
 name = "Kenneth Powers"
 headline = ["Software Engineer", "Greater Boston Area", "Available Remote"]
@@ -52,6 +57,7 @@ title = "Senior Software Engineer"
 location = "Remote"
 from = "August 2020"
 to = "May 2025"
+linkedin = { ignore = ["location"] }
 points = [
   "Developed and maintained complex applications using TypeScript, React, GraphQL, PostgreSQL, ElasticSearch, Rails, and Sidekiq.",
   "Built a type-safe automation platform trigger editor capable of managing deeply nested data structures.",
@@ -72,6 +78,7 @@ title = "Desktop Developer"
 location = "Remote"
 from = "April 2019"
 to = "June 2020"
+linkedin = { ignore = ["location"] }
 points = [
   "Modernized the desktop application by migrating from legacy Backbone.js to React/Redux with TypeScript.",
   "Designed and implemented features like a virtualized, fuzzy-searchable emoji picker and inline emoji typeahead.",
@@ -99,6 +106,7 @@ title = "Software Engineer"
 location = "Remote (Waltham, MA)"
 from = "April 2016"
 to = "August 2017"
+linkedin = { ignore = ["locationType"] }
 points = [
   "Built tools for distributing and monitoring doctor workloads across facilities using Angular and PHP.",
   "Open-sourced a Babel plugin for automatic dependency injection in Angular projects.",
@@ -122,10 +130,11 @@ points = [
 
 [[experience]]
 company = "IBM"
-title = "Smarter Cities Technical Coop"
+title = "Smarter Cities Technical Co-op"
 location = "Remote (Raleigh, NC)"
 from = "August 2012"
 to = "November 2012"
+linkedin = { ignore = ["location"] }
 points = [
   "Developed a prototype for an IBM Smarter Cities data visualization product using Dojo Toolkit and OpenLayers.",
 ]
@@ -146,6 +155,7 @@ title = "Technology Administrator / Systems Development"
 location = "Springfield, MA"
 from = "January 2010"
 to = "May 2012"
+linkedin = { ignore = ["location"] }
 points = [
   "Built internal tools with ASP.NET MVC (C#) and Microsoft SQL Server to streamline corporate workflows.",
 ]
@@ -166,6 +176,7 @@ company = "Let’s Church"
 title = "Founder and Principal Engineer"
 website = { text = "lets.church", url = "https://lets.church" }
 from = "January 2023"
+linkedin = { section = "experience", ignore = ["location", "locationType"] }
 points = [
   "Founded a 501(c)(3) nonprofit that provides churches and Christian ministries free media hosting, transcription, search, live streaming, and Bible-study tools.",
   "Built the original MVP with SolidJS, Pothos/GraphQL, and Prisma, then rewrote it in React with TanStack Start, tRPC, and Drizzle.",
@@ -180,6 +191,7 @@ title = "Technical Director"
 location = "Leominster, MA"
 from = "February 2014"
 to = "July 2019"
+linkedin = { ignore = ["description"] }
 points = [
   "Designed and implemented live production setup using ProPresenter, Reaper, Lightkey, and Wirecast. [See diagram.](/excel-setup-diagram.png)",
   "Implemented a MIDI-controlled automation system for seamless coordination of click tracks, backing tracks, lighting, and projection.",
@@ -192,6 +204,9 @@ gpa = "3.7 GPA"
 degree = "BS Computer Science"
 from = "2011"
 to = "2013"
+linkedin = { school = "University of Massachusetts, Amherst", ignore = [
+  "degree",
+] }
 points = [
   "Earned two academic awards for outstanding performance in computer science courses.",
   "Achieved Dean’s List recognition for three out of four semesters.",
@@ -204,6 +219,7 @@ gpa = "3.8 GPA"
 degree = "AS Engineering (CS)"
 from = "2009"
 to = "2011"
+linkedin = { ignore = ["degree"] }
 points = [
   "Received two annual awards for exceptional academic achievement.",
   "Completed directed studies in Computer Science and Mathematics.",

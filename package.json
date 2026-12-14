@@ -10,6 +10,7 @@
     "astro": "astro",
     "resume": "node scripts/build-resume.mjs",
     "resume:phone": "node scripts/build-resume.mjs --phone",
+    "linkedin": "node scripts/linkedin.ts",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "lint": "oxlint"
@@ -32,6 +33,7 @@
   },
   "devDependencies": {
     "@astrojs/compiler-rs": "^0.6.0",
+    "@clack/prompts": "^1.9.0",
     "@expo-google-fonts/oswald": "^0.4.2",
     "@expo-google-fonts/roboto-condensed": "^0.4.2",
     "@expo-google-fonts/source-code-pro": "^0.4.2",

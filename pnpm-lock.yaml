@@ -231,6 +231,9 @@ importers:
       '@astrojs/compiler-rs':
         specifier: ^0.6.0
         version: 0.6.0
+      '@clack/prompts':
+        specifier: ^1.9.0
+        version: 1.9.0
       '@expo-google-fonts/oswald':
         specifier: ^0.4.2
         version: 0.4.2

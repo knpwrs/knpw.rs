@@ -48,6 +48,36 @@ Run `mise trust mise.local.toml` once if mise asks.
 version, and otherwise downloads that release. Fonts come from the
 `@expo-google-fonts` packages.
 
+## LinkedIn
+
+LinkedIn has no API for editing a profile, so its Experience, Volunteering
+and Education sections are updated by hand. `pnpm linkedin` says what to
+change: pick the commit LinkedIn was last brought up to date with, and it
+compares `resume/resume.toml` at that commit with the current file
+(uncommitted edits included). For each entry to add or update, it prints
+every field as LinkedIn's form labels it, ready to paste, with the changed
+fields marked. On macOS it then offers to copy any changed field to the
+clipboard.
+
+An entry's `linkedin` table adjusts how it appears on LinkedIn:
+
+```toml
+linkedin = { section = "experience", ignore = ["location"], title = "..." }
+```
+
+- `section` puts it in another LinkedIn section: `experience`,
+  `volunteering` or `education`.
+- `skip = true` leaves it off LinkedIn.
+- `ignore` lists fields kept by hand on LinkedIn; they're left out of the
+  comparison and the output.
+- Any field replaces the value taken from the resume: `title`, `company`,
+  `location`, `locationType`, `employmentType`, `cause`, `school`, `degree`,
+  `grade` or `activities`.
+
+A point written as `{ text = "...", linkedin = false }` is left off LinkedIn.
+These options are always read from the current file, also for the old
+commit, so a commit from before an option existed still compares cleanly.
+
 ## License
 
 **CC0**
