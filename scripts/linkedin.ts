@@ -319,13 +319,22 @@ if (commits.length === 0) {
   cancel(`No commits have changed ${RESUME} yet.`);
   process.exit(1);
 }
-if (git('status', '--porcelain', '--', RESUME).trim()) {
+const dirty = git('status', '--porcelain', '--', RESUME).trim() !== '';
+if (dirty) {
   console.log(`(${RESUME} has uncommitted changes; they're included.)`);
 }
 
 const commit = await select({
-  message: 'Which commit is LinkedIn up to date with?',
-  options: commits,
+  message:
+    'Which resume version is on LinkedIn now? (Shows everything changed after it)',
+  // Without uncommitted edits, the latest commit is the current resume, so
+  // picking it finds no changes: say so, and start on the one before it.
+  options: commits.map((option, i) =>
+    i === 0 && !dirty
+      ? { ...option, label: `${option.label} (current, nothing to update)` }
+      : option,
+  ),
+  initialValue: (dirty ? commits[0] : (commits[1] ?? commits[0])).value,
 });
 if (isCancel(commit)) {
   cancel('Cancelled.');
