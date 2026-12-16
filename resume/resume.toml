@@ -180,9 +180,11 @@ linkedin = { section = "experience", ignore = ["location", "locationType"] }
 points = [
   "Founded a 501(c)(3) nonprofit that provides churches and Christian ministries free media hosting, transcription, search, live streaming, and Bible-study tools.",
   "Built the original MVP with SolidJS, Pothos/GraphQL, and Prisma, then rewrote it in React with TanStack Start, tRPC, and Drizzle.",
-  "Built and operate a Temporal media pipeline for hardware-accelerated HLS transcoding, GPU transcription, speaker diarization, LLM-generated summaries and chapters, search indexing, and archival.",
+  "Built and operate a Temporal media pipeline for hardware-accelerated HLS transcoding, GPU transcription, speaker diarization, English translation of non-English media, LLM-generated summaries and chapters, search indexing, and archival.",
   "Built OpenSearch-based hybrid lexical/vector search and cited AI Q&A across 90K+ long-form media files.",
-  "Moved production to two bare-metal k3s clusters across two sites; automated provisioning and GitOps delivery with Ansible, Kustomize, and Argo CD, and integrated NVIDIA GPUs and AMD MA35D accelerators as schedulable Kubernetes resources.",
+  "Built a public MCP server, listed in Claude’s connector directory, that lets AI assistants search sermons, read timestamped transcripts, and find churches, with per-session rate limits and AI budgets.",
+  "Moved production to two bare-metal k3s clusters across two sites; automated provisioning and GitOps delivery with Ansible, Kustomize, and Argo CD.",
+  "Made NVIDIA GPUs and AMD MA35D video encoders schedulable in Kubernetes, with custom MA35D provisioning: Ansible-automated drivers, firmware, and kernel setup, plus dynamic device discovery that gives each pod its own transcoder.",
 ]
 
 [[volunteer]]
